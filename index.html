@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Denys — Game Developer</title>
+<title>Denys Ivanenko — Combat & Systems Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,6 @@
     --bg2: #0f0f1a;
     --bg3: #16162a;
     --accent: #b3ff4a;
-    --accent2: #7c4dff;
     --text: #f0ede8;
     --text-muted: #8a8798;
     --border: rgba(179,255,74,0.15);
@@ -34,671 +33,171 @@
     overflow-x: hidden;
   }
 
-  /* Grid background */
   body::before {
     content: '';
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background-image:
       linear-gradient(rgba(179,255,74,0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(179,255,74,0.03) 1px, transparent 1px);
     background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
-  /* Glow orbs */
   body::after {
     content: '';
-    position: fixed;
-    top: -200px;
-    right: -200px;
-    width: 700px;
-    height: 700px;
+    position: fixed; top: -200px; right: -200px;
+    width: 700px; height: 700px;
     background: radial-gradient(circle, rgba(124,77,255,0.08) 0%, transparent 65%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
-  .container {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 32px;
-    position: relative;
-    z-index: 1;
-  }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 20px 0;
-    background: rgba(7,7,13,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--card-border);
-  }
-
-  nav .inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
+  /* ── NAV ── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 0; background: rgba(7,7,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--card-border); }
+  nav .inner { max-width: 1140px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--accent); text-decoration: none; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 1px;
-    transition: color 0.2s;
-  }
+  .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
   .nav-links a:hover { color: var(--accent); }
 
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 0 80px;
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .hero-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .hero-tag::before {
-    content: '';
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-    display: inline-block;
-  }
-
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(60px, 7vw, 96px);
-    line-height: 0.95;
-    letter-spacing: 1px;
-    margin-bottom: 28px;
-  }
-
-  h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
-
-  .hero-desc {
-    font-size: 17px;
-    color: var(--text-muted);
-    line-height: 1.75;
-    max-width: 480px;
-    margin-bottom: 40px;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-decoration: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #07070d;
-  }
-
-  .btn-primary:hover {
-    background: #c8ff6a;
-    transform: translateY(-2px);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Hero stats */
-  .hero-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    align-self: center;
-  }
-
-  .stat-row {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    transition: border-color 0.2s;
-  }
-
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; }
+  .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--accent); display: inline-block; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 7vw, 96px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 28px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-desc { font-size: 17px; color: var(--text-muted); line-height: 1.75; max-width: 480px; margin-bottom: 40px; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none; border-radius: 6px; cursor: pointer; transition: all 0.2s; border: none; }
+  .btn-primary { background: var(--accent); color: #07070d; }
+  .btn-primary:hover { background: #c8ff6a; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.15); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { display: flex; flex-direction: column; gap: 16px; }
+  .stat-row { display: flex; align-items: baseline; gap: 12px; padding: 20px 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; transition: border-color 0.2s; }
   .stat-row:hover { border-color: var(--border); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: 1; color: var(--accent); }
+  .stat-label { font-size: 14px; color: var(--text-muted); line-height: 1.4; }
 
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 48px;
-    line-height: 1;
-    color: var(--accent);
-  }
-
-  .stat-label {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.4;
-  }
-
-  /* ─── SECTION ─── */
+  /* ── SECTIONS ── */
   section { padding: 100px 0; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 60px); letter-spacing: 1px; margin-bottom: 48px; line-height: 1; }
 
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+  .skill-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 14px; background: var(--bg3); border: 1px solid var(--card-border); border-radius: 6px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .skill-tag::before { content: '▸'; color: var(--accent); font-size: 10px; }
+  .about-photo { position: relative; }
+  .photo-placeholder { width: 100%; aspect-ratio: 3/4; background: var(--bg3); border: 1px solid var(--card-border); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center; padding: 20px; }
+  .about-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; border: 1px solid var(--card-border); display: block; }
+  .photo-placeholder svg { width: 48px; height: 48px; opacity: 0.3; }
+  .photo-frame { position: absolute; top: -12px; right: -12px; bottom: 12px; left: 12px; border: 1px solid var(--border); border-radius: 16px; pointer-events: none; z-index: -1; }
 
-  h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 5vw, 60px);
-    letter-spacing: 1px;
-    margin-bottom: 48px;
-    line-height: 1;
-  }
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .project-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.2s, border-color 0.2s; position: relative; }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(179,255,74,0.25); }
+  .project-card:hover .card-arrow { opacity: 1; transform: translate(0, 0); }
+  .card-thumb { width: 100%; aspect-ratio: 16/9; overflow: hidden; }
+  .card-thumb-inner { width: 100%; height: 100%; transition: transform 0.4s; }
+  .card-thumb-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-thumb-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 72px; letter-spacing: 2px; }
+  .project-card:hover .card-thumb-inner { transform: scale(1.05); }
+  .card-body { padding: 22px 24px 24px; }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; }
+  .tag-ue5    { background: rgba(179,255,74,0.1);  color: #b3ff4a; }
+  .tag-unity  { background: rgba(56,189,248,0.1);  color: #38bdf8; }
+  .tag-combat { background: rgba(251,146,60,0.1);  color: #fb923c; }
+  .tag-mobile { background: rgba(251,191,36,0.1);  color: #fbbf24; }
+  .tag-design { background: rgba(192,132,252,0.1); color: #c084fc; }
+  .tag-ai     { background: rgba(52,211,153,0.1);  color: #34d399; }
+  .tag-level  { background: rgba(248,113,113,0.1); color: #f87171; }
+  .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.5px; line-height: 1.1; margin-bottom: 4px; color: var(--text); }
+  .card-studio { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-arrow { position: absolute; top: 18px; right: 20px; font-size: 20px; color: var(--accent); opacity: 0; transform: translate(-4px, 4px); transition: all 0.2s; }
 
-  /* ─── ABOUT ─── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
+  /* ── MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(7,7,13,0.88); backdrop-filter: blur(12px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal { background: var(--bg2); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; transform: scale(0.95) translateY(20px); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
 
-  .about-text p {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 16px;
-  }
+  /* Cover image area */
+  .modal-cover { width: 100%; aspect-ratio: 16/7; overflow: hidden; border-radius: 20px 20px 0 0; flex-shrink: 0; }
+  .modal-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-cover-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 100px; letter-spacing: 4px; }
 
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 32px;
-  }
-
-  .skill-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    padding: 8px 14px;
-    background: var(--bg3);
-    border: 1px solid var(--card-border);
-    border-radius: 6px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .skill-tag::before {
-    content: '▸';
-    color: var(--accent);
-    font-size: 10px;
-  }
-
-  .about-photo {
-    position: relative;
-  }
-
-  .photo-placeholder {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--bg3);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-  }
-
-  .photo-placeholder svg {
-    width: 48px;
-    height: 48px;
-    opacity: 0.3;
-  }
-
-  .photo-frame {
-    position: absolute;
-    top: -12px;
-    right: -12px;
-    bottom: 12px;
-    left: 12px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* ─── PROJECTS ─── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-  }
-
-  .project-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s;
-    position: relative;
-  }
-
-  .project-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(179,255,74,0.25);
-  }
-
-  .project-card:hover .card-arrow {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-
-  .card-thumb {
-    width: 100%;
-    aspect-ratio: 16/9;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card-thumb-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 72px;
-    letter-spacing: 2px;
-    transition: transform 0.4s;
-  }
-
-  .project-card:hover .card-thumb-inner {
-    transform: scale(1.05);
-  }
-
-  .card-body {
-    padding: 22px 24px 24px;
-  }
-
-  .card-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-
-  .tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    letter-spacing: 1px;
-  }
-
-  .tag-ue5  { background: rgba(179,255,74,0.1);  color: var(--accent); }
-  .tag-cpp  { background: rgba(124,77,255,0.12); color: #a78bfa; }
-  .tag-design { background: rgba(251,146,60,0.1); color: #fb923c; }
-  .tag-mp   { background: rgba(56,189,248,0.1); color: #38bdf8; }
-
-  .card-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    letter-spacing: 0.5px;
-    line-height: 1.1;
-    margin-bottom: 8px;
-    color: var(--text);
-  }
-
-  .card-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .card-arrow {
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    font-size: 20px;
-    color: var(--accent);
-    opacity: 0;
-    transform: translate(-4px, 4px);
-    transition: all 0.2s;
-  }
-
-  /* ─── MODAL ─── */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(7,7,13,0.85);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s, visibility 0.25s;
-  }
-
-  .modal-overlay.open {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .modal {
-    background: var(--bg2);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 20px;
-    max-width: 720px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    transform: scale(0.95) translateY(20px);
-    transition: transform 0.3s;
-    position: relative;
-  }
-
-  .modal-overlay.open .modal {
-    transform: scale(1) translateY(0);
-  }
-
-  .modal-thumb {
-    width: 100%;
-    aspect-ratio: 16/7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 100px;
-    letter-spacing: 4px;
-    border-radius: 20px 20px 0 0;
-    flex-shrink: 0;
-  }
-
-  .modal-content {
-    padding: 32px 36px 40px;
-  }
-
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 8px;
-    gap: 16px;
-  }
-
-  .modal-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 40px;
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-
-  .modal-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--bg3);
-    border: 1px solid var(--card-border);
-    color: var(--text-muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-    transition: all 0.2s;
-  }
-
+  .modal-content { padding: 28px 36px 40px; }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 16px; }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; letter-spacing: 1px; line-height: 1; }
+  .modal-company { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 1px; margin-top: 4px; }
+  .modal-close { width: 36px; height: 36px; border-radius: 8px; background: var(--bg3); border: 1px solid var(--card-border); color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; transition: all 0.2s; }
   .modal-close:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
 
-  .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+  .modal-section-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; margin-top: 28px; }
+  .modal-text { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+  .modal-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .modal-list li { font-size: 15px; color: var(--text-muted); padding-left: 18px; position: relative; line-height: 1.6; }
+  .modal-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 5px; }
 
-  .modal-section-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    margin-top: 28px;
-  }
+  /* Screenshots grid */
+  .screenshots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+  .screenshot-slot { aspect-ratio: 16/9; background: var(--bg3); border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+  .screenshot-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .screenshot-slot svg { width: 22px; height: 22px; opacity: 0.25; }
 
-  .modal-text {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.8;
-  }
+  .modal-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--card-border); }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-key { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .meta-val { font-size: 14px; color: var(--text); font-weight: 500; }
 
-  .modal-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 4px;
-  }
+  /* Store buttons */
+  .store-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--card-border); }
+  .store-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; transition: all 0.2s; }
+  .store-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-  .modal-list li {
-    font-size: 15px;
-    color: var(--text-muted);
-    padding-left: 18px;
-    position: relative;
-    line-height: 1.6;
-  }
+  /* ── CONTACT ── */
+  .contact-inner { background: var(--bg3); border: 1px solid var(--card-border); border-radius: 20px; padding: 56px 64px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .contact-title { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 1px; line-height: 1; margin-bottom: 10px; }
+  .contact-sub { font-size: 15px; color: var(--text-muted); }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+  .contact-link { display: flex; align-items: center; gap: 8px; padding: 12px 22px; background: var(--bg2); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
 
-  .modal-list li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 10px;
-    top: 5px;
-  }
+  footer { padding: 32px 0; border-top: 1px solid var(--card-border); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); }
 
-  .modal-meta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--card-border);
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .meta-key {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .meta-val {
-    font-size: 14px;
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  /* ─── CONTACT ─── */
-  .contact-inner {
-    background: var(--bg3);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 56px 64px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .contact-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 48px;
-    letter-spacing: 1px;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .contact-sub {
-    font-size: 15px;
-    color: var(--text-muted);
-  }
-
-  .contact-links {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    background: var(--bg2);
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    color: var(--text);
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    transition: all 0.2s;
-  }
-
-  .contact-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* ─── FOOTER ─── */
-  footer {
-    padding: 32px 0;
-    border-top: 1px solid var(--card-border);
-    text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  /* ─── SCROLLBAR ─── */
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
 
-  /* ─── RESPONSIVE ─── */
   @media (max-width: 900px) {
     .hero-inner, .about-grid { grid-template-columns: 1fr; gap: 48px; }
     .hero-stats { flex-direction: row; }
     .stat-row { flex: 1; min-width: 0; }
     .about-photo { display: none; }
     .contact-inner { flex-direction: column; text-align: center; }
+    .screenshots-grid { grid-template-columns: repeat(2, 1fr); }
   }
-
   @media (max-width: 600px) {
     .container { padding: 0 20px; }
     nav .inner { padding: 0 20px; }
     .hero-stats { flex-direction: column; }
-    .modal-content { padding: 24px 20px 32px; }
+    .modal-content { padding: 20px 18px 30px; }
     .contact-inner { padding: 40px 28px; }
     .nav-links { display: none; }
+    .screenshots-grid { grid-template-columns: 1fr; }
   }
 
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
   .hero-tag   { animation: fadeUp 0.5s ease both; }
   .hero h1    { animation: fadeUp 0.5s 0.1s ease both; }
   .hero-desc  { animation: fadeUp 0.5s 0.2s ease both; }
@@ -708,14 +207,13 @@
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="inner">
     <a href="#" class="logo">DENYS.DEV</a>
     <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#contact">contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -725,30 +223,30 @@
   <div class="container">
     <div class="hero-inner">
       <div>
-        <div class="hero-tag">Game Developer &amp; Programmer</div>
-        <h1>Привет,<br>я <em>Denys</em></h1>
+        <div class="hero-tag">Combat &amp; Systems Designer</div>
+        <h1>Hi, I'm<br><em>Denys</em></h1>
         <p class="hero-desc">
-          Разрабатываю игры и системы на Unreal Engine 5 и C++.
-          Специализируюсь на геймплейной механике, сетевой физике
-          и инструментах для команды.
+          Combat and Systems Designer with 6 years of experience and 7+ shipped titles across PC and mobile.
+          Specialized in combat mechanics, encounter &amp; boss design, enemy AI,
+          and tactical systems in Unreal Engine 5 and Unity.
         </p>
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Посмотреть проекты →</a>
-          <a href="#contact" class="btn btn-ghost">Связаться</a>
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
       <div class="hero-stats">
         <div class="stat-row">
-          <span class="stat-num">5+</span>
-          <span class="stat-label">лет в<br>разработке</span>
+          <span class="stat-num">6+</span>
+          <span class="stat-label">years in<br>game design</span>
         </div>
         <div class="stat-row">
-          <span class="stat-num">12</span>
-          <span class="stat-label">завершённых<br>проектов</span>
+          <span class="stat-num">7+</span>
+          <span class="stat-label">shipped<br>titles</span>
         </div>
         <div class="stat-row">
           <span class="stat-num">UE5</span>
-          <span class="stat-label">основной<br>движок</span>
+          <span class="stat-label">+ Unity<br>specialist</span>
         </div>
       </div>
     </div>
@@ -760,41 +258,52 @@
   <div class="container">
     <div class="about-grid">
       <div>
-        <div class="section-label">// О СЕБЕ</div>
-        <h2>Кто я такой</h2>
+        <div class="section-label">// ABOUT ME</div>
+        <h2>Who I am</h2>
         <div class="about-text">
           <p>
-            Инди-разработчик с фокусом на <strong>Unreal Engine 5</strong> и <strong>C++</strong>.
-            Работаю как в одиночку, так и в небольших командах — от идеи
-            до релиза.
+            I'm a <strong>Combat and Systems Designer</strong> based in Warsaw, Poland.
+            Over 6 years I've shipped titles across PC and mobile — from tactical boss encounters
+            to full economy rebalances — working in fully remote cross-functional teams.
           </p>
           <p>
-            Люблю разбираться в сложных системах: <strong>физике кооперативного геймплея</strong>,
-            сетевых механиках, оптимизации производительности. Не боюсь лезть в Blueprint
-            и быстро собирать прототипы.
+            My core expertise is <strong>combat mechanics, enemy AI, and encounter design</strong>
+            in Unreal Engine 5 (Blueprints, Behavior Trees, GAS, C++) and Unity (C#).
+            I treat every fight as a design problem: what is the player learning, what decision
+            are they making, and does it feel great?
           </p>
           <p>
-            За пределами кода интересуюсь системным дизайном игр, нарративом
-            и UX — считаю, что хорошая игра это всегда про ощущение, а не только про картинку.
+            Beyond combat, I care about <strong>systems cohesion</strong> — how economy, progression,
+            narrative, and UI feed back into the moment-to-moment experience.
+            Currently designing turn-based mobile mechanics at <strong>Burny Games</strong> in Warsaw.
           </p>
         </div>
         <div class="skills-grid">
-          <span class="skill-tag">Unreal Engine 5</span>
-          <span class="skill-tag">C++ / Blueprints</span>
-          <span class="skill-tag">Gameplay Mechanics</span>
-          <span class="skill-tag">Multiplayer / GAS</span>
-          <span class="skill-tag">Physics Systems</span>
+          <span class="skill-tag">Combat Design</span>
+          <span class="skill-tag">Enemy AI / Behavior Trees</span>
+          <span class="skill-tag">Boss Encounter Design</span>
+          <span class="skill-tag">Gameplay Ability System</span>
+          <span class="skill-tag">UE5 Blueprints / C++</span>
+          <span class="skill-tag">Unity / C#</span>
+          <span class="skill-tag">Economy & Balancing</span>
+          <span class="skill-tag">3C Design</span>
           <span class="skill-tag">Level Design</span>
-          <span class="skill-tag">Game Systems Design</span>
-          <span class="skill-tag">Tools / MCP</span>
+          <span class="skill-tag">KPI & Live Analytics</span>
+          <span class="skill-tag">Production / Sprints</span>
+          <span class="skill-tag">UI/UX Design</span>
         </div>
       </div>
       <div class="about-photo">
+        <!--
+          REPLACE this placeholder with your photo:
+          <img src="photo.jpg" alt="Denys Ivanenko">
+        -->
         <div class="photo-placeholder">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
             <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
           </svg>
-          Замени на своё фото
+          Replace with your photo:<br>
+          &lt;img src="photo.jpg"&gt;
         </div>
         <div class="photo-frame"></div>
       </div>
@@ -805,8 +314,8 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
-    <div class="section-label">// ПРОЕКТЫ</div>
-    <h2>Что я делал</h2>
+    <div class="section-label">// SHIPPED TITLES</div>
+    <h2>Projects</h2>
     <div class="projects-grid" id="projectsGrid"></div>
   </div>
 </section>
@@ -816,16 +325,14 @@
   <div class="container">
     <div class="contact-inner">
       <div>
-        <div class="section-label">// КОНТАКТЫ</div>
-        <div class="contact-title">Поговорим?</div>
-        <div class="contact-sub">Открыт к новым проектам и коллаборациям</div>
+        <div class="section-label">// CONTACT</div>
+        <div class="contact-title">Let's talk</div>
+        <div class="contact-sub">Open to new projects and collaborations</div>
       </div>
       <div class="contact-links">
-        <!-- Замени href на свои ссылки -->
-        <a href="mailto:your@email.com" class="contact-link">✉ Email</a>
-        <a href="https://t.me/yourhandle" class="contact-link">✈ Telegram</a>
-        <a href="https://github.com/yourhandle" class="contact-link">⌥ GitHub</a>
-        <a href="https://linkedin.com/in/yourhandle" class="contact-link">↗ LinkedIn</a>
+        <a href="mailto:denys.ivanenko.official@gmail.com" class="contact-link">✉ Email</a>
+        <a href="https://linkedin.com/in/YOUR_LINKEDIN" class="contact-link">↗ LinkedIn</a>
+        <a href="YOUR_PORTFOLIO_LINK" class="contact-link">⬡ Portfolio</a>
       </div>
     </div>
   </div>
@@ -833,243 +340,355 @@
 
 <footer>
   <div class="container">
-    <span style="color: var(--accent)">©</span> 2025 Denys — Built with HTML &amp; heart
+    <span style="color:var(--accent)">©</span> 2025 Denys Ivanenko — Combat &amp; Systems Designer · Warsaw, Poland
   </div>
 </footer>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modal">
-    <div class="modal-thumb" id="modalThumb"></div>
+    <div class="modal-cover" id="modalCover"></div>
     <div class="modal-content">
       <div class="modal-header">
-        <div class="modal-title" id="modalTitle"></div>
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-company" id="modalCompany"></div>
+        </div>
         <button class="modal-close" id="modalClose">✕</button>
       </div>
       <div class="modal-tags" id="modalTags"></div>
-      <div class="modal-section-title">О ПРОЕКТЕ</div>
+
+      <div class="modal-section-title">ABOUT THE PROJECT</div>
       <div class="modal-text" id="modalAbout"></div>
-      <div class="modal-section-title">ЧТО Я ДЕЛАЛ</div>
+
+      <div class="modal-section-title">SCREENSHOTS</div>
+      <div class="screenshots-grid" id="modalScreenshots"></div>
+
+      <div class="modal-section-title">WHAT I DID</div>
       <ul class="modal-list" id="modalWork"></ul>
-      <div class="modal-section-title">РЕЗУЛЬТАТ</div>
+
+      <div class="modal-section-title">OUTCOME</div>
       <div class="modal-text" id="modalResult"></div>
+
       <div class="modal-meta" id="modalMeta"></div>
+      <div class="store-links" id="modalStoreLinks"></div>
     </div>
   </div>
 </div>
 
 <script>
-// ──────────────────────────────────────────────
-//  ДАННЫЕ ПРОЕКТОВ — РЕДАКТИРУЙ ЗДЕСЬ
-// ──────────────────────────────────────────────
-const projects = [
+// ═══════════════════════════════════════════════════════
+//  PROJECT DATA  —  edit this section with your content
+// ═══════════════════════════════════════════════════════
+const PROJECTS = [
   {
-    id: 1,
-    title: "COMET CO-OP",
-    shortDesc: "Кооперативная игра с физикой бросания предметов и системой уборки",
-    emoji: "☄",
-    color: "#1a1a2e",
-    accentColor: "#b3ff4a",
+    title: "ZOOCHOSIS",
+    company: "Clapperheads",
+    shortDesc: "8 tactical boss encounters with multi-phase mechanics and narrative-driven attack patterns",
+    emoji: "⬡", bgColor: "#0d1117", fgColor: "#b3ff4a",
+    // coverImage: "images/zoochosis-cover.jpg",   ← uncomment & set path to add a cover
+    // screenshots: ["images/zoo-1.jpg", "images/zoo-2.jpg", "images/zoo-3.jpg"],
     tags: [
       { label: "UE5", cls: "tag-ue5" },
-      { label: "C++", cls: "tag-cpp" },
-      { label: "Multiplayer", cls: "tag-mp" },
+      { label: "Combat Design", cls: "tag-combat" },
+      { label: "AI Design", cls: "tag-ai" },
     ],
-    about: "Кооперативная игра на 2-4 игрока, основанная на физике взаимодействия объектов. Игроки убирают уровни, бросая предметы, используя швабру и взаимодействуя с окружением в режиме реального времени.",
+    about: "Zoochosis is a horror action game released on PC. I joined as Combat Designer and took full ownership of the boss encounter system — 8 distinct fights, each built around a unique tactical challenge with multi-phase mechanics and narrative-driven attack patterns, authored in UE5 Blueprints and Behavior Trees.",
     work: [
-      "Разработал систему физического броска объектов с предсказанием траектории на сервере",
-      "Спроектировал и реализовал dirt/mop cleaning mechanic с procedural mesh-деформацией",
-      "Настроил Gameplay Ability System (GAS) для способностей персонажей",
-      "Написал сетевой слой репликации физических объектов через UE5 Network Physics",
-      "Построил инструменты для левел-дизайнеров на основе Blueprint + MCP-автоматизации",
+      "Designed and owned 8 tactical boss encounters, each with a distinct core challenge and multi-phase structure",
+      "Scripted all encounter logic in Unreal Engine 5 using Blueprints and Behavior Trees",
+      "Ran 5+ playtest iterations via Game Tester to refine balance, difficulty pacing, and moment-to-moment strategy",
+      "Coordinated combat tasks across art, scripting, and narrative teams across multiple time zones",
+      "Post-launch: reworked combat and game systems based on player reviews — improved positive review rate by 10%",
     ],
-    result: "Прототип успешно протестирован с командой — минимальный сетевой лаг при 4 игроках. Физика броска получила высокие оценки на плейтестах за органичность ощущений.",
+    result: "The game shipped on schedule and received positive player reception. Post-launch iteration directly contributed to a 10% increase in positive reviews.",
     meta: [
-      { key: "Движок", val: "Unreal Engine 5.3" },
-      { key: "Роль", val: "Lead Developer" },
-      { key: "Команда", val: "3 человека" },
-      { key: "Статус", val: "В разработке" },
-    ]
+      { key: "Studio", val: "Clapperheads" },
+      { key: "Engine", val: "Unreal Engine 5" },
+      { key: "Role", val: "Combat Designer" },
+      { key: "Platform", val: "PC" },
+      { key: "Status", val: "Released" },
+    ],
+    links: [
+      { label: "Steam", icon: "🎮", url: "https://store.steampowered.com/app/REPLACE/Zoochosis/" },
+    ],
   },
   {
-    id: 2,
-    title: "DARK RIFT",
-    shortDesc: "Roguelite-шутер от третьего лица с процедурной генерацией уровней",
-    emoji: "⬡",
-    color: "#0d1117",
-    accentColor: "#7c4dff",
+    title: "OUMUA",
+    company: "Vireye Studios",
+    shortDesc: "Combat systems with unique abilities, AI behaviors, and multi-phase boss encounters in Unity ECS",
+    emoji: "◈", bgColor: "#0a1022", fgColor: "#38bdf8",
     tags: [
-      { label: "UE5", cls: "tag-ue5" },
-      { label: "C++", cls: "tag-cpp" },
-      { label: "Game Design", cls: "tag-design" },
+      { label: "Unity", cls: "tag-unity" },
+      { label: "Combat Design", cls: "tag-combat" },
+      { label: "Systems Design", cls: "tag-design" },
     ],
-    about: "Одиночный roguelite-шутер с быстрым тёмным визуалом, построенный на динамически генерируемых уровнях. Каждый забег уникален за счёт модульной системы комнат и случайных пулов способностей.",
+    about: "OuMua is an action game built in Unity with a custom ECS framework. As Combat & Systems Designer I owned the full combat system — from individual ability feel to multi-phase boss encounters — and integrated everything with the game's progression and narrative layers.",
     work: [
-      "Разработал процедурный генератор уровней на основе BSP-деревьев",
-      "Создал систему модификаторов способностей с data-driven конфигурацией через DataAsset",
-      "Реализовал AI-противников на Behavior Tree + EQS с динамической тактикой",
-      "Оптимизировал рендеринг под 60fps на средних PC через LOD и Lumen tweaks",
+      "Built combat systems with unique abilities and AI behaviors using Unity and a custom ECS framework",
+      "Enhanced tactical gameplay through environmental interactions and ability synergies",
+      "Designed and implemented a scalable progression system with skill upgrade trees and equipment management",
+      "Created dynamic boss encounters with multi-phase mechanics — boosted daily playtime by 15%",
+      "Developed narrative-driven mechanics linking combat systems with the story for deeper immersion",
     ],
-    result: "Демо-версия представлена на студенческом геймджеме — 2 место из 40 участников. Фидбек: \"лучший feel оружий в категории\".",
+    result: "Multi-phase boss encounters boosted daily playtime by 15% per analytics. Ability synergy depth was a key talking point in player community discussions.",
     meta: [
-      { key: "Движок", val: "Unreal Engine 5.1" },
-      { key: "Роль", val: "Solo Developer" },
-      { key: "Команда", val: "1 человек" },
-      { key: "Статус", val: "Demo Released" },
-    ]
+      { key: "Studio", val: "Vireye Studios" },
+      { key: "Engine", val: "Unity (C#)" },
+      { key: "Role", val: "Combat & Systems Designer" },
+      { key: "Status", val: "Released" },
+    ],
+    links: [
+      // { label: "Steam", icon: "🎮", url: "https://store.steampowered.com/..." },
+    ],
   },
   {
-    id: 3,
-    title: "GRID RUNNER",
-    shortDesc: "Мобильная аркада с процедурными препятствиями и системой рекордов",
-    emoji: "▦",
-    color: "#0f1a0f",
-    accentColor: "#4ade80",
+    title: "D.E.S.P.A.",
+    company: "Gore Games",
+    shortDesc: "Advanced enemy AI, complex ability synergies, and refined 3C systems for tactical combat",
+    emoji: "⚔", bgColor: "#1a0d0d", fgColor: "#f87171",
     tags: [
       { label: "UE5", cls: "tag-ue5" },
-      { label: "Game Design", cls: "tag-design" },
+      { label: "Combat Design", cls: "tag-combat" },
+      { label: "AI Design", cls: "tag-ai" },
     ],
-    about: "Гиперказуальная аркада для мобильных устройств — бесконечный бег по процедурно генерируемой сетке. Простая механика, сложная прогрессия, глобальные рекорды.",
+    about: "D.E.S.P.A. is a tactical action title at Gore Games. My focus was on making combat feel responsive and tactically rich — designing advanced enemy AI that reacts dynamically to player actions and crafting ability synergies that reward experimentation.",
     work: [
-      "Адаптировал UE5-проект под мобильные платформы (Android / iOS) с нуля",
-      "Реализовал procedural obstacle spawner с кривой сложности по времени",
-      "Интегрировал систему онлайн-рекордов через HTTP-запросы к бэкенду",
-      "Оптимизировал Draw Calls до 80 на кадр для поддержки бюджетных Android-устройств",
+      "Created advanced enemy AI behaviors with dynamic reactions to player actions and environmental changes",
+      "Designed and balanced complex ability synergies to encourage tactical decision-making",
+      "Developed and refined 3C systems and navigation mechanics for responsive, fluid player movement",
+      "Iterated on combat interactions to ensure tactical depth without sacrificing game feel",
     ],
-    result: "Релиз в Google Play. 500+ установок за первый месяц без рекламного бюджета. Оценка 4.2 звезды.",
+    result: "3C and AI work was highlighted in internal reviews as a core quality driver. Ability synergies created emergent player meta that spread organically in the community.",
     meta: [
-      { key: "Движок", val: "Unreal Engine 5.2" },
-      { key: "Роль", val: "Developer" },
-      { key: "Платформа", val: "Android / iOS" },
-      { key: "Статус", val: "Released" },
-    ]
+      { key: "Studio", val: "Gore Games" },
+      { key: "Engine", val: "Unreal Engine 5" },
+      { key: "Role", val: "Combat & Systems Designer" },
+      { key: "Status", val: "Released" },
+    ],
+    links: [],
   },
   {
-    id: 4,
-    title: "FORGE ARENA",
-    shortDesc: "PvP-арена с кастомным ability framework и матчмейкингом",
-    emoji: "⚔",
-    color: "#1a0d0d",
-    accentColor: "#f87171",
+    title: "CLASH OF COINS",
+    company: "OneWayBlock",
+    shortDesc: "Full economy rebalance and new core mechanics — +50% currency turnover, +20% session length",
+    emoji: "◉", bgColor: "#0f100a", fgColor: "#facc15",
     tags: [
-      { label: "UE5", cls: "tag-ue5" },
-      { label: "C++", cls: "tag-cpp" },
-      { label: "Multiplayer", cls: "tag-mp" },
+      { label: "Systems Design", cls: "tag-design" },
+      { label: "Combat Design", cls: "tag-combat" },
+      { label: "Economy", cls: "tag-mobile" },
     ],
-    about: "Командная PvP-арена 3v3 с глубокой системой способностей. Разрабатывался как R&D-проект для изучения GAS и client-side prediction в UE5.",
+    about: "Clash of Coins is a competitive strategy game at OneWayBlock. I redesigned the economy and deepened the core gameplay loop — connecting resource management directly to combat effectiveness to create a tighter, more engaging experience.",
     work: [
-      "Построил полный ability framework поверх GAS с поддержкой cooldown UI и предиктивных эффектов",
-      "Разработал матчмейкинг-сервис на Node.js с интеграцией в UE5-клиент",
-      "Написал систему хитрегистрации с lag compensation на 150ms ping",
-      "Создал инструмент балансировки способностей на основе аналитики матчей",
+      "Conducted a complete rebalance of the in-game economy, increasing currency turnover by 50%",
+      "Designed and implemented core gameplay mechanics improving tactical decision-making",
+      "Increased average session duration by 20% through new mechanics and progression hooks",
+      "Integrated abilities tied to the economy so resource management directly impacted combat effectiveness",
     ],
-    result: "Закрытый бета-тест с 30 игроками. Ping compensation признан стабильным командой. Проект поставлен на hold ради другого приоритета.",
+    result: "Economy rebalance produced a 50% increase in in-game currency turnover and a 20% lift in session duration, both sustained over the following quarter.",
     meta: [
-      { key: "Движок", val: "Unreal Engine 5.3" },
-      { key: "Роль", val: "Gameplay Engineer" },
-      { key: "Команда", val: "5 человек" },
-      { key: "Статус", val: "On Hold" },
-    ]
+      { key: "Studio", val: "OneWayBlock" },
+      { key: "Role", val: "Gameplay & Systems Designer" },
+      { key: "Focus", val: "Economy & Combat" },
+      { key: "Status", val: "Live" },
+    ],
+    links: [],
   },
   {
-    id: 5,
-    title: "ECHO WORLD",
-    shortDesc: "Нарративный квест с процедурными диалогами и AI-персонажами",
-    emoji: "◈",
-    color: "#0a1022",
-    accentColor: "#38bdf8",
+    title: "COLORWOOD SORT & SORTICA",
+    company: "Burny Games",
+    shortDesc: "Turn-based puzzle mobile titles — mechanics, economy, progression, and live A/B testing",
+    emoji: "▦", bgColor: "#0f1a0f", fgColor: "#4ade80",
     tags: [
-      { label: "UE5", cls: "tag-ue5" },
-      { label: "Game Design", cls: "tag-design" },
+      { label: "Mobile", cls: "tag-mobile" },
+      { label: "Systems Design", cls: "tag-design" },
+      { label: "Economy", cls: "tag-mobile" },
     ],
-    about: "Экспериментальный нарративный проект: RPG-квест с NPC на основе LLM, которые помнят историю разговора и реагируют на действия игрока. Research-проект на стыке геймдизайна и AI.",
+    about: "Colorwood Sort and Sortica are turn-based puzzle games for mobile at Burny Games. I own the full feature development cycle — mechanics, economy, progression curves, difficulty tuning — iterating through live A/B tests and KPI dashboards to drive retention and monetization.",
     work: [
-      "Интегрировал Anthropic Claude API в UE5 через HTTP-запросы в C++",
-      "Разработал контекстную память NPC — каждый персонаж хранит 32 последних действия игрока",
-      "Создал систему парсинга AI-ответов в игровые анимации и реакции окружения",
-      "Спроектировал narrative Bible и систему флагов для управления состоянием квеста",
+      "Designed and balanced turn-based puzzle mechanics for mobile, owning feature development end-to-end",
+      "Managed economy design, progression curves, and level difficulty tuning",
+      "Iterated through live A/B tests tracking retention, session length, and monetization KPIs",
+      "Collaborated with engineering, art, and analytics to ship weekly live-ops updates",
     ],
-    result: "Демо показано на внутреннем показе разработчиков — вызвало большой интерес к теме AI-NPC. Планируется превратить в полноценный проект.",
+    result: "Ongoing live titles with a consistent weekly shipping cadence. Design decisions are validated through A/B testing at scale with a large active player base.",
     meta: [
-      { key: "Движок", val: "Unreal Engine 5.4" },
-      { key: "Роль", val: "R&D / Designer" },
-      { key: "AI", val: "Claude API" },
-      { key: "Статус", val: "Prototype" },
-    ]
+      { key: "Studio", val: "Burny Games" },
+      { key: "Role", val: "Game Designer" },
+      { key: "Platform", val: "iOS / Android" },
+      { key: "Status", val: "Live" },
+    ],
+    links: [
+      { label: "App Store", icon: "🍎", url: "https://apps.apple.com/REPLACE" },
+      { label: "Google Play", icon: "🤖", url: "https://play.google.com/store/apps/REPLACE" },
+    ],
   },
   {
-    id: 6,
-    title: "LEVEL KIT",
-    shortDesc: "Набор инструментов для левел-дизайна в UE5 с автоматизацией через MCP",
-    emoji: "⬢",
-    color: "#0f100a",
-    accentColor: "#facc15",
+    title: "COLORWOOD SCREW",
+    company: "Burny Games",
+    shortDesc: "Led game from creation to soft-launch as Designer & Producer — all milestones on schedule",
+    emoji: "⬢", bgColor: "#0a0f1a", fgColor: "#a78bfa",
+    tags: [
+      { label: "Mobile", cls: "tag-mobile" },
+      { label: "Production", cls: "tag-design" },
+      { label: "Systems Design", cls: "tag-design" },
+    ],
+    about: "Colorwood Screw is a turn-based puzzle mobile game at Burny Games. I served as both Designer and Producer — owning the full production roadmap from concept through soft-launch, coordinating design, engineering, QA, and marketing.",
+    work: [
+      "Led game from creation to soft-launch as Game Designer & Producer",
+      "Owned production roadmap, sprint planning, and release readiness across a cross-disciplinary team",
+      "Coordinated design, engineering, QA, and marketing to hit soft-launch milestones on schedule",
+      "Designed core puzzle mechanics and balancing framework used throughout the game",
+    ],
+    result: "Soft-launched on schedule with all key milestones met. Cross-team coordination cited as a key success factor in the post-launch review.",
+    meta: [
+      { key: "Studio", val: "Burny Games" },
+      { key: "Role", val: "Game Designer & Producer" },
+      { key: "Platform", val: "iOS / Android" },
+      { key: "Status", val: "Soft-Launched" },
+    ],
+    links: [
+      { label: "App Store", icon: "🍎", url: "https://apps.apple.com/REPLACE" },
+      { label: "Google Play", icon: "🤖", url: "https://play.google.com/store/apps/REPLACE" },
+    ],
+  },
+  {
+    title: "SCATTER SLOTS",
+    company: "Murka Games",
+    shortDesc: "Content personalization systems and data-driven mechanic improvements — up to +20% retention",
+    emoji: "✦", bgColor: "#150a1a", fgColor: "#c084fc",
+    tags: [
+      { label: "Mobile", cls: "tag-mobile" },
+      { label: "Systems Design", cls: "tag-design" },
+      { label: "Economy", cls: "tag-mobile" },
+    ],
+    about: "Scatter Slots is a major live casino/slots mobile title at Murka Games. As Game Designer & Team Lead I drove content personalization systems and data-driven mechanic improvements to boost retention and monetization across a large active player base.",
+    work: [
+      "Designed and implemented content personalization systems improving retention & monetization by up to 20%",
+      "Conducted data-driven analysis to refine gameplay mechanics and player engagement metrics",
+      "Led a team of designers with 1-on-1s, mentoring, and growth support",
+      "Collaborated across departments to deliver cohesive, engaging gameplay experiences at scale",
+    ],
+    result: "Personalization systems delivered up to 20% improvements in both retention and monetization. Team satisfaction scores were strong throughout the engagement.",
+    meta: [
+      { key: "Studio", val: "Murka Games" },
+      { key: "Role", val: "Game Designer & Team Lead" },
+      { key: "Platform", val: "iOS / Android" },
+      { key: "Status", val: "Live" },
+    ],
+    links: [
+      { label: "App Store", icon: "🍎", url: "https://apps.apple.com/REPLACE" },
+      { label: "Google Play", icon: "🤖", url: "https://play.google.com/store/apps/REPLACE" },
+    ],
+  },
+  {
+    title: "DECIMATED",
+    company: "Fracture Labs",
+    shortDesc: "Large-scale PvP maps balanced across multiple playstyles with tactical combat arenas",
+    emoji: "⊕", bgColor: "#100d08", fgColor: "#fb923c",
     tags: [
       { label: "UE5", cls: "tag-ue5" },
-      { label: "C++", cls: "tag-cpp" },
-      { label: "Tools", cls: "tag-design" },
+      { label: "Level Design", cls: "tag-level" },
+      { label: "Combat Design", cls: "tag-combat" },
     ],
-    about: "Внутренний инструментарий для ускорения работы левел-дизайнеров: автопростановка light sources, batch-замена ассетов, генерация collision preset'ов. Интегрируется с Cursor через StraySpark MCP.",
+    about: "DECIMATED is a post-apocalyptic open-world survival shooter. I joined as Level Designer and focused on PvP map design — creating large-scale battlefields that support multiple playstyles while maintaining tactical balance.",
     work: [
-      "Разработал Editor Utility Widget для массового редактирования Actor-параметров",
-      "Написал MCP-сервер-обёртку поверх StraySpark для кастомных команд редактора",
-      "Реализовал batch-систему замены Static Mesh с сохранением трансформов",
-      "Создал документацию и CLI-интерфейс для команды",
+      "Designed large-scale maps for PvP battles, ensuring balanced gameplay across multiple playstyles",
+      "Optimized level geometry and environment interactions to support tactical combat scenarios",
+      "Designed combat arenas with strategic placement of cover, chokepoints, and open areas",
     ],
-    result: "Ускорил пайплайн левел-дизайна команды на ~40% по субъективным оценкам. Используется в 3 активных проектах.",
+    result: "Maps shipped as part of the PvP mode. Chokepoint and cover design was noted by the team as a strong foundation for ongoing balance work.",
     meta: [
-      { key: "Тип", val: "Internal Tool" },
-      { key: "Роль", val: "Tools Engineer" },
-      { key: "Интеграция", val: "MCP / Cursor" },
-      { key: "Статус", val: "In Use" },
-    ]
+      { key: "Studio", val: "Fracture Labs" },
+      { key: "Engine", val: "Unreal Engine" },
+      { key: "Role", val: "Level Designer" },
+      { key: "Platform", val: "PC" },
+      { key: "Status", val: "Released" },
+    ],
+    links: [
+      { label: "Steam", icon: "🎮", url: "https://store.steampowered.com/app/REPLACE/DECIMATED/" },
+    ],
   },
 ];
-// ──────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════
 
-// Render cards
+// ── Render cards ──────────────────────────────────────
 const grid = document.getElementById('projectsGrid');
-projects.forEach(p => {
+PROJECTS.forEach(p => {
   const card = document.createElement('div');
   card.className = 'project-card';
+  const thumb = p.coverImage
+    ? `<img src="${p.coverImage}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+    : `<div class="card-thumb-fallback" style="background:${p.bgColor};color:${p.fgColor};">${p.emoji}</div>`;
   card.innerHTML = `
-    <div class="card-thumb">
-      <div class="card-thumb-inner" style="background:${p.color};color:${p.accentColor};">
-        ${p.emoji}
-      </div>
-    </div>
+    <div class="card-thumb"><div class="card-thumb-inner">${thumb}</div></div>
     <div class="card-body">
-      <div class="card-tags">
-        ${p.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join('')}
-      </div>
+      <div class="card-tags">${p.tags.map(t=>`<span class="tag ${t.cls}">${t.label}</span>`).join('')}</div>
       <div class="card-title">${p.title}</div>
+      <div class="card-studio">${p.company}</div>
       <div class="card-desc">${p.shortDesc}</div>
     </div>
-    <span class="card-arrow">↗</span>
-  `;
+    <span class="card-arrow">↗</span>`;
   card.addEventListener('click', () => openModal(p));
   grid.appendChild(card);
 });
 
-// Modal logic
-const overlay = document.getElementById('modalOverlay');
+// ── Modal ─────────────────────────────────────────────
+const overlay   = document.getElementById('modalOverlay');
 const modalClose = document.getElementById('modalClose');
 
 function openModal(p) {
-  document.getElementById('modalThumb').style.background = p.color;
-  document.getElementById('modalThumb').style.color = p.accentColor;
-  document.getElementById('modalThumb').textContent = p.emoji;
+  // Cover
+  const cover = document.getElementById('modalCover');
+  cover.innerHTML = p.coverImage
+    ? `<img src="${p.coverImage}" alt="${p.title}">`
+    : `<div class="modal-cover-fallback" style="background:${p.bgColor};color:${p.fgColor};">${p.emoji}</div>`;
+
   document.getElementById('modalTitle').textContent = p.title;
-  document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join('');
+  document.getElementById('modalCompany').textContent = p.company;
+  document.getElementById('modalTags').innerHTML = p.tags.map(t=>`<span class="tag ${t.cls}">${t.label}</span>`).join('');
   document.getElementById('modalAbout').textContent = p.about;
-  document.getElementById('modalWork').innerHTML = p.work.map(w => `<li>${w}</li>`).join('');
+
+  // Screenshots — always show 3 slots
+  const scrGrid = document.getElementById('modalScreenshots');
+  scrGrid.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'screenshot-slot';
+    if (p.screenshots && p.screenshots[i]) {
+      slot.innerHTML = `<img src="${p.screenshots[i]}" alt="Screenshot ${i+1}">`;
+    } else {
+      slot.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        screenshot_${i+1}.jpg`;
+    }
+    scrGrid.appendChild(slot);
+  }
+
+  document.getElementById('modalWork').innerHTML = p.work.map(w=>`<li>${w}</li>`).join('');
   document.getElementById('modalResult').textContent = p.result;
-  document.getElementById('modalMeta').innerHTML = p.meta.map(m => `
+  document.getElementById('modalMeta').innerHTML = p.meta.map(m=>`
     <div class="meta-item">
       <span class="meta-key">${m.key}</span>
       <span class="meta-val">${m.val}</span>
-    </div>
-  `).join('');
+    </div>`).join('');
+
+  // Store links
+  const sl = document.getElementById('modalStoreLinks');
+  const realLinks = (p.links || []).filter(l => l.url && !l.url.includes('REPLACE'));
+  if (realLinks.length > 0) {
+    sl.style.display = 'flex';
+    sl.innerHTML = realLinks.map(l=>
+      `<a href="${l.url}" target="_blank" rel="noopener" class="store-btn">${l.icon} ${l.label}</a>`
+    ).join('');
+  } else {
+    sl.style.display = 'none';
+  }
+
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
