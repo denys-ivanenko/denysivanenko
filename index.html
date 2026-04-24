@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denys — Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07070d;
+    --bg2: #0f0f1a;
+    --bg3: #16162a;
+    --accent: #b3ff4a;
+    --accent2: #7c4dff;
+    --text: #f0ede8;
+    --text-muted: #8a8798;
+    --border: rgba(179,255,74,0.15);
+    --card-bg: #0f0f1a;
+    --card-border: rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(179,255,74,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179,255,74,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(124,77,255,0.08) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: rgba(7,7,13,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  nav .inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #07070d;
+  }
+
+  .btn-primary:hover {
+    background: #c8ff6a;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-self: center;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-row:hover { border-color: var(--border); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── SECTION ─── */
+  section { padding: 100px 0; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 60px);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-tag::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  .about-photo {
+    position: relative;
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--bg3);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .photo-placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+  }
+
+  .photo-frame {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    bottom: 12px;
+    left: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(179,255,74,0.25);
+  }
+
+  .project-card:hover .card-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .card-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-thumb-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    letter-spacing: 2px;
+    transition: transform 0.4s;
+  }
+
+  .project-card:hover .card-thumb-inner {
+    transform: scale(1.05);
+  }
+
+  .card-body {
+    padding: 22px 24px 24px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  .tag-ue5  { background: rgba(179,255,74,0.1);  color: var(--accent); }
+  .tag-cpp  { background: rgba(124,77,255,0.12); color: #a78bfa; }
+  .tag-design { background: rgba(251,146,60,0.1); color: #fb923c; }
+  .tag-mp   { background: rgba(56,189,248,0.1); color: #38bdf8; }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-arrow {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: all 0.2s;
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7,7,13,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  .modal-overlay.open .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-thumb {
+    width: 100%;
+    aspect-ratio: 16/7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    letter-spacing: 4px;
+    border-radius: 20px 20px 0 0;
+    flex-shrink: 0;
+  }
+
+  .modal-content {
+    padding: 32px 36px 40px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 16px;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+
+  .modal-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    margin-top: 28px;
+  }
+
+  .modal-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .modal-list li {
+    font-size: 15px;
+    color: var(--text-muted);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .modal-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 5px;
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .meta-val {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-inner {
+    background: var(--bg3);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 56px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .contact-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--card-border);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { flex-direction: row; }
+    .stat-row { flex: 1; min-width: 0; }
+    .about-photo { display: none; }
+    .contact-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    nav .inner { padding: 0 20px; }
+    .hero-stats { flex-direction: column; }
+    .modal-content { padding: 24px 20px 32px; }
+    .contact-inner { padding: 40px 28px; }
+    .nav-links { display: none; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag   { animation: fadeUp 0.5s ease both; }
+  .hero h1    { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-desc  { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-cta   { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.5s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <a href="#" class="logo">DENYS.DEV</a>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Game Developer &amp; Programmer</div>
+        <h1>Привет,<br>я <em>Denys</em></h1>
+        <p class="hero-desc">
+          Разрабатываю игры и системы на Unreal Engine 5 и C++.
+          Специализируюсь на геймплейной механике, сетевой физике
+          и инструментах для команды.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Посмотреть проекты →</a>
+          <a href="#contact" class="btn btn-ghost">Связаться</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-row">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">лет в<br>разработке</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-num">12</span>
+          <span class="stat-label">завершённых<br>проектов</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-num">UE5</span>
+          <span class="stat-label">основной<br>движок</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">// О СЕБЕ</div>
+        <h2>Кто я такой</h2>
+        <div class="about-text">
+          <p>
+            Инди-разработчик с фокусом на <strong>Unreal Engine 5</strong> и <strong>C++</strong>.
+            Работаю как в одиночку, так и в небольших командах — от идеи
+            до релиза.
+          </p>
+          <p>
+            Люблю разбираться в сложных системах: <strong>физике кооперативного геймплея</strong>,
+            сетевых механиках, оптимизации производительности. Не боюсь лезть в Blueprint
+            и быстро собирать прототипы.
+          </p>
+          <p>
+            За пределами кода интересуюсь системным дизайном игр, нарративом
+            и UX — считаю, что хорошая игра это всегда про ощущение, а не только про картинку.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <span class="skill-tag">Unreal Engine 5</span>
+          <span class="skill-tag">C++ / Blueprints</span>
+          <span class="skill-tag">Gameplay Mechanics</span>
+          <span class="skill-tag">Multiplayer / GAS</span>
+          <span class="skill-tag">Physics Systems</span>
+          <span class="skill-tag">Level Design</span>
+          <span class="skill-tag">Game Systems Design</span>
+          <span class="skill-tag">Tools / MCP</span>
+        </div>
+      </div>
+      <div class="about-photo">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          Замени на своё фото
+        </div>
+        <div class="photo-frame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">// ПРОЕКТЫ</div>
+    <h2>Что я делал</h2>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">// КОНТАКТЫ</div>
+        <div class="contact-title">Поговорим?</div>
+        <div class="contact-sub">Открыт к новым проектам и коллаборациям</div>
+      </div>
+      <div class="contact-links">
+        <!-- Замени href на свои ссылки -->
+        <a href="mailto:your@email.com" class="contact-link">✉ Email</a>
+        <a href="https://t.me/yourhandle" class="contact-link">✈ Telegram</a>
+        <a href="https://github.com/yourhandle" class="contact-link">⌥ GitHub</a>
+        <a href="https://linkedin.com/in/yourhandle" class="contact-link">↗ LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span style="color: var(--accent)">©</span> 2025 Denys — Built with HTML &amp; heart
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-thumb" id="modalThumb"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-section-title">О ПРОЕКТЕ</div>
+      <div class="modal-text" id="modalAbout"></div>
+      <div class="modal-section-title">ЧТО Я ДЕЛАЛ</div>
+      <ul class="modal-list" id="modalWork"></ul>
+      <div class="modal-section-title">РЕЗУЛЬТАТ</div>
+      <div class="modal-text" id="modalResult"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+//  ДАННЫЕ ПРОЕКТОВ — РЕДАКТИРУЙ ЗДЕСЬ
+// ──────────────────────────────────────────────
+const projects = [
+  {
+    id: 1,
+    title: "COMET CO-OP",
+    shortDesc: "Кооперативная игра с физикой бросания предметов и системой уборки",
+    emoji: "☄",
+    color: "#1a1a2e",
+    accentColor: "#b3ff4a",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "C++", cls: "tag-cpp" },
+      { label: "Multiplayer", cls: "tag-mp" },
+    ],
+    about: "Кооперативная игра на 2-4 игрока, основанная на физике взаимодействия объектов. Игроки убирают уровни, бросая предметы, используя швабру и взаимодействуя с окружением в режиме реального времени.",
+    work: [
+      "Разработал систему физического броска объектов с предсказанием траектории на сервере",
+      "Спроектировал и реализовал dirt/mop cleaning mechanic с procedural mesh-деформацией",
+      "Настроил Gameplay Ability System (GAS) для способностей персонажей",
+      "Написал сетевой слой репликации физических объектов через UE5 Network Physics",
+      "Построил инструменты для левел-дизайнеров на основе Blueprint + MCP-автоматизации",
+    ],
+    result: "Прототип успешно протестирован с командой — минимальный сетевой лаг при 4 игроках. Физика броска получила высокие оценки на плейтестах за органичность ощущений.",
+    meta: [
+      { key: "Движок", val: "Unreal Engine 5.3" },
+      { key: "Роль", val: "Lead Developer" },
+      { key: "Команда", val: "3 человека" },
+      { key: "Статус", val: "В разработке" },
+    ]
+  },
+  {
+    id: 2,
+    title: "DARK RIFT",
+    shortDesc: "Roguelite-шутер от третьего лица с процедурной генерацией уровней",
+    emoji: "⬡",
+    color: "#0d1117",
+    accentColor: "#7c4dff",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "C++", cls: "tag-cpp" },
+      { label: "Game Design", cls: "tag-design" },
+    ],
+    about: "Одиночный roguelite-шутер с быстрым тёмным визуалом, построенный на динамически генерируемых уровнях. Каждый забег уникален за счёт модульной системы комнат и случайных пулов способностей.",
+    work: [
+      "Разработал процедурный генератор уровней на основе BSP-деревьев",
+      "Создал систему модификаторов способностей с data-driven конфигурацией через DataAsset",
+      "Реализовал AI-противников на Behavior Tree + EQS с динамической тактикой",
+      "Оптимизировал рендеринг под 60fps на средних PC через LOD и Lumen tweaks",
+    ],
+    result: "Демо-версия представлена на студенческом геймджеме — 2 место из 40 участников. Фидбек: \"лучший feel оружий в категории\".",
+    meta: [
+      { key: "Движок", val: "Unreal Engine 5.1" },
+      { key: "Роль", val: "Solo Developer" },
+      { key: "Команда", val: "1 человек" },
+      { key: "Статус", val: "Demo Released" },
+    ]
+  },
+  {
+    id: 3,
+    title: "GRID RUNNER",
+    shortDesc: "Мобильная аркада с процедурными препятствиями и системой рекордов",
+    emoji: "▦",
+    color: "#0f1a0f",
+    accentColor: "#4ade80",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "Game Design", cls: "tag-design" },
+    ],
+    about: "Гиперказуальная аркада для мобильных устройств — бесконечный бег по процедурно генерируемой сетке. Простая механика, сложная прогрессия, глобальные рекорды.",
+    work: [
+      "Адаптировал UE5-проект под мобильные платформы (Android / iOS) с нуля",
+      "Реализовал procedural obstacle spawner с кривой сложности по времени",
+      "Интегрировал систему онлайн-рекордов через HTTP-запросы к бэкенду",
+      "Оптимизировал Draw Calls до 80 на кадр для поддержки бюджетных Android-устройств",
+    ],
+    result: "Релиз в Google Play. 500+ установок за первый месяц без рекламного бюджета. Оценка 4.2 звезды.",
+    meta: [
+      { key: "Движок", val: "Unreal Engine 5.2" },
+      { key: "Роль", val: "Developer" },
+      { key: "Платформа", val: "Android / iOS" },
+      { key: "Статус", val: "Released" },
+    ]
+  },
+  {
+    id: 4,
+    title: "FORGE ARENA",
+    shortDesc: "PvP-арена с кастомным ability framework и матчмейкингом",
+    emoji: "⚔",
+    color: "#1a0d0d",
+    accentColor: "#f87171",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "C++", cls: "tag-cpp" },
+      { label: "Multiplayer", cls: "tag-mp" },
+    ],
+    about: "Командная PvP-арена 3v3 с глубокой системой способностей. Разрабатывался как R&D-проект для изучения GAS и client-side prediction в UE5.",
+    work: [
+      "Построил полный ability framework поверх GAS с поддержкой cooldown UI и предиктивных эффектов",
+      "Разработал матчмейкинг-сервис на Node.js с интеграцией в UE5-клиент",
+      "Написал систему хитрегистрации с lag compensation на 150ms ping",
+      "Создал инструмент балансировки способностей на основе аналитики матчей",
+    ],
+    result: "Закрытый бета-тест с 30 игроками. Ping compensation признан стабильным командой. Проект поставлен на hold ради другого приоритета.",
+    meta: [
+      { key: "Движок", val: "Unreal Engine 5.3" },
+      { key: "Роль", val: "Gameplay Engineer" },
+      { key: "Команда", val: "5 человек" },
+      { key: "Статус", val: "On Hold" },
+    ]
+  },
+  {
+    id: 5,
+    title: "ECHO WORLD",
+    shortDesc: "Нарративный квест с процедурными диалогами и AI-персонажами",
+    emoji: "◈",
+    color: "#0a1022",
+    accentColor: "#38bdf8",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "Game Design", cls: "tag-design" },
+    ],
+    about: "Экспериментальный нарративный проект: RPG-квест с NPC на основе LLM, которые помнят историю разговора и реагируют на действия игрока. Research-проект на стыке геймдизайна и AI.",
+    work: [
+      "Интегрировал Anthropic Claude API в UE5 через HTTP-запросы в C++",
+      "Разработал контекстную память NPC — каждый персонаж хранит 32 последних действия игрока",
+      "Создал систему парсинга AI-ответов в игровые анимации и реакции окружения",
+      "Спроектировал narrative Bible и систему флагов для управления состоянием квеста",
+    ],
+    result: "Демо показано на внутреннем показе разработчиков — вызвало большой интерес к теме AI-NPC. Планируется превратить в полноценный проект.",
+    meta: [
+      { key: "Движок", val: "Unreal Engine 5.4" },
+      { key: "Роль", val: "R&D / Designer" },
+      { key: "AI", val: "Claude API" },
+      { key: "Статус", val: "Prototype" },
+    ]
+  },
+  {
+    id: 6,
+    title: "LEVEL KIT",
+    shortDesc: "Набор инструментов для левел-дизайна в UE5 с автоматизацией через MCP",
+    emoji: "⬢",
+    color: "#0f100a",
+    accentColor: "#facc15",
+    tags: [
+      { label: "UE5", cls: "tag-ue5" },
+      { label: "C++", cls: "tag-cpp" },
+      { label: "Tools", cls: "tag-design" },
+    ],
+    about: "Внутренний инструментарий для ускорения работы левел-дизайнеров: автопростановка light sources, batch-замена ассетов, генерация collision preset'ов. Интегрируется с Cursor через StraySpark MCP.",
+    work: [
+      "Разработал Editor Utility Widget для массового редактирования Actor-параметров",
+      "Написал MCP-сервер-обёртку поверх StraySpark для кастомных команд редактора",
+      "Реализовал batch-систему замены Static Mesh с сохранением трансформов",
+      "Создал документацию и CLI-интерфейс для команды",
+    ],
+    result: "Ускорил пайплайн левел-дизайна команды на ~40% по субъективным оценкам. Используется в 3 активных проектах.",
+    meta: [
+      { key: "Тип", val: "Internal Tool" },
+      { key: "Роль", val: "Tools Engineer" },
+      { key: "Интеграция", val: "MCP / Cursor" },
+      { key: "Статус", val: "In Use" },
+    ]
+  },
+];
+// ──────────────────────────────────────────────
+
+// Render cards
+const grid = document.getElementById('projectsGrid');
+projects.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'project-card';
+  card.innerHTML = `
+    <div class="card-thumb">
+      <div class="card-thumb-inner" style="background:${p.color};color:${p.accentColor};">
+        ${p.emoji}
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-tags">
+        ${p.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join('')}
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.shortDesc}</div>
+    </div>
+    <span class="card-arrow">↗</span>
+  `;
+  card.addEventListener('click', () => openModal(p));
+  grid.appendChild(card);
+});
+
+// Modal logic
+const overlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(p) {
+  document.getElementById('modalThumb').style.background = p.color;
+  document.getElementById('modalThumb').style.color = p.accentColor;
+  document.getElementById('modalThumb').textContent = p.emoji;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join('');
+  document.getElementById('modalAbout').textContent = p.about;
+  document.getElementById('modalWork').innerHTML = p.work.map(w => `<li>${w}</li>`).join('');
+  document.getElementById('modalResult').textContent = p.result;
+  document.getElementById('modalMeta').innerHTML = p.meta.map(m => `
+    <div class="meta-item">
+      <span class="meta-key">${m.key}</span>
+      <span class="meta-val">${m.val}</span>
+    </div>
+  `).join('');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+modalClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
