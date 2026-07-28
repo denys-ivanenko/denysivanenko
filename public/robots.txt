@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update the host in astro.config.mjs `site` and this line together.
-Sitemap: https://denys-ivanenko-portfolio.pages.dev/sitemap-index.xml
+Sitemap: https://denys-ivanenko-portfolio.denys-ivanenko-official.workers.dev/sitemap-index.xml
