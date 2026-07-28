@@ -1,0 +1,99 @@
+---
+import '@fontsource/bebas-neue';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `${site.name} - ${site.title}`, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#07070d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {/* TODO: add /images/og-cover.jpg (1200x630) and uncomment.
+        <meta property="og:image" content={new URL('/images/og-cover.jpg', Astro.site).href} /> */}
+
+    {/* Marks that scripting is available, before first paint. The reveal
+        animation is gated on this class, so if scripting is off the content is
+        simply visible instead of stuck at opacity 0. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <a class="skip" href="#work">Skip to work</a>
+    <slot />
+
+    <script>
+      /* Scroll reveal. IntersectionObserver, never a scroll listener.
+         Communicates reading order as sections arrive; nothing loops. */
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = Array.from(document.querySelectorAll<HTMLElement>('.rise'));
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -12% 0px', threshold: 0.12 }
+        );
+        items.forEach((el) => io.observe(el));
+
+        /* Jumping to an anchor should not land on a section that is still
+           fading in. Reveal the target immediately and drop its stagger, so
+           in-page navigation feels instant while normal scrolling keeps the
+           reveal. */
+        const revealNow = (root: Element | null) => {
+          if (!root) return;
+          const targets = [root, ...Array.from(root.querySelectorAll('.rise'))];
+          for (const el of targets) {
+            if (!(el instanceof HTMLElement) || !el.classList.contains('rise')) continue;
+            el.style.setProperty('--rise-delay', '0ms');
+            el.classList.add('is-in');
+            io.unobserve(el);
+          }
+        };
+
+        if (location.hash) revealNow(document.querySelector(location.hash));
+
+        for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+          a.addEventListener('click', () => {
+            const id = a.getAttribute('href');
+            if (id && id.length > 1) revealNow(document.querySelector(id));
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

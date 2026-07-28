@@ -1,0 +1,144 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+/* One CTA intent on the whole page: "Get in touch". The nav button, this
+   section and the footer all use that label, never a second variant. */
+---
+
+<section class="section contact" id="contact">
+  <div class="wrap inner">
+    <div class="rise">
+      <h2>Open to senior game design<br />and producer roles</h2>
+      <p class="lede">
+        Based in {site.location}, remote and relocation both fine.
+        {site.workAuthorization}
+      </p>
+    </div>
+
+    <ul class="channels rise" style="--rise-delay:80ms">
+      <li>
+        <a href={`mailto:${site.email}`}>
+          <Icon name="envelope-simple" size={18} />
+          <span>
+            <span class="k mono">Email</span>
+            <span class="v">{site.email}</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href={site.linkedin} rel="noopener">
+          <Icon name="linkedin-logo" size={18} />
+          <span>
+            <span class="k mono">LinkedIn</span>
+            <span class="v">{site.linkedinLabel}</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
+          <Icon name="phone" size={18} />
+          <span>
+            <span class="k mono">Phone</span>
+            <span class="v">{site.phone}</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-inner">
+    <p class="mono">© {new Date().getFullYear()} {site.name}</p>
+    <p class="mono">CV and full chronology on request</p>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, rgba(179, 255, 74, 0.03));
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .lede {
+    margin-top: 1.4rem;
+    font-size: var(--t-base);
+  }
+
+  .channels {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .channels a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.18s var(--ease), background 0.18s var(--ease),
+      transform 0.18s var(--ease);
+  }
+
+  .channels a:hover {
+    border-color: var(--lime-line);
+    background: var(--surface-2);
+    transform: translateX(3px);
+  }
+
+  .channels :global(svg) {
+    flex: none;
+    color: var(--lime);
+  }
+
+  .k {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+
+  .v {
+    display: block;
+    font-size: var(--t-sm);
+    margin-top: 0.15rem;
+    word-break: break-word;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 1.75rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .f-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font-size: var(--t-xs);
+    color: var(--text-mute);
+  }
+
+  @media (max-width: 820px) {
+    .inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,414 @@
+/* ===========================================================================
+   Denys Ivanenko - portfolio
+   Single-page, dark, one accent.
+
+   Design read: game-designer portfolio for hiring managers and design
+   directors. Dark-tech language, brand preserved from the supplied reference
+   (near-black + lime, Bebas Neue display, JetBrains Mono for data).
+
+   Dials: DESIGN_VARIANCE 7 / MOTION_INTENSITY 5 / VISUAL_DENSITY 4
+
+   Locks, enforced throughout:
+     THEME   one dark theme, no section inverts to light.
+     COLOUR  exactly one accent (--lime). Facet tags are neutral; the accent is
+             reserved for numbers, primary actions and active state.
+     SHAPE   documented radius scale - lg 16 (cards, modal), md 10 (media,
+             inputs), sm 6 (tags, buttons). No pills.
+   ========================================================================== */
+
+:root {
+  /* Surfaces. No pure black - depth needs somewhere to go. */
+  --bg: #07070d;
+  --surface: #0f0f1a;
+  --surface-2: #16162a;
+  --surface-3: #1d1d33;
+
+  /* Ink */
+  --text: #f0ede8;
+  --text-dim: #a7a3b5;
+  --text-mute: #6f6b80;
+
+  /* The single accent */
+  --lime: #b3ff4a;
+  --lime-dim: #8fd42f;
+  --lime-wash: rgba(179, 255, 74, 0.09);
+  --lime-line: rgba(179, 255, 74, 0.28);
+
+  /* Lines */
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* Type */
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fluid scale */
+  --t-xs: 0.72rem;
+  --t-sm: 0.82rem;
+  --t-base: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --t-lg: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --d-sm: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  --d-md: clamp(2.2rem, 1.6rem + 2.8vw, 3.6rem);
+  --d-lg: clamp(3rem, 1.9rem + 5.2vw, 6rem);
+
+  /* Shape scale */
+  --r-lg: 16px;
+  --r-md: 10px;
+  --r-sm: 6px;
+
+  /* Rhythm */
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --wide: 1180px;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  /* Used where two sections read as one continuous list (work -> experience ->
+     stack) and the full rhythm leaves a hole rather than a breath. */
+  --section-y-tight: clamp(2.5rem, 4.5vw, 4rem);
+
+  /* Layers - the whole z scale, nothing outside it */
+  --z-grain: 1;
+  --z-nav: 50;
+  --z-modal: 100;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Nav is sticky; anchor targets must clear it. */
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: 1.65;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient grid + glow. Fixed and pointer-events:none so they never repaint
+   with scroll (Section 6.E). */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+}
+
+.ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(179, 255, 74, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179, 255, 74, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, #000 30%, transparent 78%);
+}
+
+.ambient::after {
+  content: '';
+  position: absolute;
+  top: -18rem;
+  right: -14rem;
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.075) 0%, transparent 62%);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Type ---------- */
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--d-lg);
+}
+h2 {
+  font-size: var(--d-md);
+}
+h3 {
+  font-size: var(--d-sm);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+  z-index: 2;
+}
+
+.section-tight-top {
+  padding-top: var(--section-y-tight);
+}
+
+.section-tight-bottom {
+  padding-bottom: var(--section-y-tight);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Shared atoms ---------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.lede {
+  font-size: var(--t-lg);
+  color: var(--text-dim);
+  line-height: 1.6;
+  max-width: 56ch;
+}
+
+.dim {
+  color: var(--text-dim);
+}
+.mute {
+  color: var(--text-mute);
+}
+.mono {
+  font-family: var(--font-mono);
+}
+
+.num {
+  font-family: var(--font-display);
+  color: var(--lime);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Facet tags. Neutral by design - the colour lock reserves lime for
+   numbers and actions, so tags do not get a rainbow. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  padding: 0.2em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.tag-key {
+  border-color: var(--lime-line);
+  background: var(--lime-wash);
+  color: var(--lime);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Buttons. Contrast checked: lime #b3ff4a on #07070d text = high contrast;
+   ghost is text #f0ede8 on --bg with a visible border. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease),
+    color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+
+.btn svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: #07070d;
+}
+
+.btn-primary:hover {
+  background: #c6ff74;
+}
+
+.btn-ghost {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Motion (MOTION_INTENSITY 5) ---------------------------------
+   Two behaviours only, both motivated:
+     .rise   entry + scroll reveal, communicates reading order
+     hover / active states, communicate affordance and feedback
+   Everything collapses under prefers-reduced-motion.
+------------------------------------------------------------------------ */
+
+/* Scoped to .js, which an inline head script sets. Without it the content is
+   simply visible: a broken or disabled script must never leave the page blank,
+   and hiding the hero before paint would also cost LCP. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    transition-delay: var(--rise-delay, 0ms);
+  }
+
+  .js .rise.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b2b4a;
+}
+
+::selection {
+  background: var(--lime);
+  color: #07070d;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--lime);
+  color: #07070d;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+}
+.skip:focus {
+  left: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

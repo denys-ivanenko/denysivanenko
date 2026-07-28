@@ -1,0 +1,55 @@
+---
+/**
+ * Inlines a Phosphor icon at build time.
+ *
+ * Icons come from @phosphor-icons/core (one family for the whole project, bold
+ * weight everywhere). Nothing here is hand-drawn - pass a name that exists in
+ * the package and it is read off disk during the build, so there is no runtime
+ * fetch and no icon font.
+ *
+ * Usage:  <Icon name="arrow-up-right" />       // bold weight by default
+ *         <Icon name="steam-logo" size={18} />
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  weight?: 'bold' | 'regular' | 'fill';
+  size?: number | string;
+  class?: string;
+  label?: string;
+}
+
+const { name, weight = 'bold', size = '1em', class: className, label } = Astro.props;
+
+const suffix = weight === 'regular' ? '' : `-${weight}`;
+const file = path.join(
+  process.cwd(),
+  'node_modules/@phosphor-icons/core/assets',
+  weight,
+  `${name}${suffix}.svg`
+);
+
+if (!fs.existsSync(file)) {
+  throw new Error(
+    `Icon "${name}" (${weight}) not found at ${file}. Check the name against @phosphor-icons/core/assets.`
+  );
+}
+
+// Keep only the inner paths; the wrapper svg below carries sizing and a11y.
+const raw = fs.readFileSync(file, 'utf8');
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+
+<svg
+  viewBox="0 0 256 256"
+  fill="currentColor"
+  width={size}
+  height={size}
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={inner}
+/>

@@ -1,0 +1,13 @@
+# Normalize text files in the repo, let each checkout use its native endings.
+* text=auto
+
+# cmd.exe mis-parses batch files with LF-only endings and drops characters off
+# the start of lines. These must stay CRLF on every checkout.
+*.cmd text eol=crlf
+
+# Binary assets: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

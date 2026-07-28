@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Contact from '../components/Contact.astro';
+
+/* Single page. Five sections, five different layout families:
+     Hero        asymmetric split
+     Work        asymmetric card grid + dialogs
+     Experience  sticky-rail two-column list
+     Stack       grouped columns, no cards
+     Contact     split statement + channel list
+   Two eyebrows on the page in total (hero, work), inside the 1-per-3-sections
+   budget. */
+---
+
+<Base>
+  <Nav />
+  <main>
+    <Hero />
+    <Work />
+    <Experience />
+    <Stack />
+    <Contact />
+  </main>
+</Base>

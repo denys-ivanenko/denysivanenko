@@ -1,0 +1,644 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+import Icon from './Icon.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => b.data.order - a.data.order);
+
+const featured = all.filter((p) => p.data.featured);
+const otherStudio = all.filter((p) => !p.data.featured && p.data.kind === 'studio');
+const personal = all.filter((p) => p.data.kind === 'personal');
+
+// Render every body once, up front, so each dialog carries real content
+// instead of being assembled by client-side templating.
+const bodies = new Map<string, any>();
+for (const p of all) {
+  const { Content } = await render(p);
+  bodies.set(p.id, Content);
+}
+
+const linkIcon = (kind: string) =>
+  kind === 'store' ? 'shopping-bag-open' : kind === 'video' ? 'play-circle' : kind === 'post' ? 'x-logo' : 'globe';
+---
+
+<section class="section section-tight-bottom" id="work">
+  <div class="wrap">
+    <header class="head rise">
+      <p class="eyebrow">Selected work</p>
+      <h2>Highlights</h2>
+      <p class="lede">
+        Open any card for the full breakdown.
+    </p>
+    </header>
+
+    <!-- Featured: large cards, cover + two metrics -->
+    <div class="grid grid-lead">
+      {
+        featured.map((p, i) => (
+          <button
+            class="card lead rise"
+            style={`--rise-delay:${i * 60}ms`}
+            data-open={p.id}
+            type="button"
+            aria-haspopup="dialog"
+          >
+            <span class="thumb">
+              <ProjectCover title={p.data.title} cover={p.data.cover} seed={i} eager={i < 2} />
+              <span class="status tag">{p.data.status}</span>
+            </span>
+            <span class="body">
+              <span class="tag-row">
+                <span class="tag tag-key">{p.data.engine[0] ?? p.data.genre}</span>
+                <span class="tag">{p.data.platforms[0]}</span>
+              </span>
+              <span class="title display">{p.data.title}</span>
+              <span class="studio mono">{p.data.studio}</span>
+              <span class="summary">{p.data.summary}</span>
+              {p.data.metrics.length > 0 && (
+                <span class="mini">
+                  {p.data.metrics.slice(0, 2).map((m) => (
+                    <span class="mini-item">
+                      <span class="num mini-val">{m.value}</span>
+                      <span class="mini-label">{m.label}</span>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </span>
+            <Icon name="arrow-up-right" size={18} class="arrow" />
+          </button>
+        ))
+      }
+    </div>
+
+    <h3 class="sub rise">Everything else</h3>
+    <div class="grid grid-compact">
+      {
+        otherStudio.map((p, i) => (
+          <button
+            class="card compact rise"
+            style={`--rise-delay:${i * 40}ms`}
+            data-open={p.id}
+            type="button"
+            aria-haspopup="dialog"
+          >
+            <span class="thumb">
+              <ProjectCover title={p.data.title} cover={p.data.cover} seed={i + 7} ratio="16 / 10" />
+            </span>
+            <span class="body">
+              <span class="title display">{p.data.title}</span>
+              <span class="studio mono">{p.data.studio}</span>
+            </span>
+            <Icon name="arrow-up-right" size={15} class="arrow" />
+          </button>
+        ))
+      }
+    </div>
+
+    <h3 class="sub rise">
+      Personal projects
+      <span class="sub-note">Evenings and weekends, never presented as employment</span>
+    </h3>
+    <div class="grid grid-compact">
+      {
+        personal.map((p, i) => (
+          <button
+            class="card compact rise"
+            style={`--rise-delay:${i * 40}ms`}
+            data-open={p.id}
+            type="button"
+            aria-haspopup="dialog"
+          >
+            <span class="thumb">
+              <ProjectCover title={p.data.title} cover={p.data.cover} seed={i + 13} ratio="16 / 10" />
+            </span>
+            <span class="body">
+              <span class="title display">{p.data.title}</span>
+            </span>
+            <Icon name="arrow-up-right" size={15} class="arrow" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{/* One native dialog per project. Native gives focus trapping, Esc and an
+    inert background for free, which a hand-rolled overlay does not. */}
+{
+  all.map((p) => {
+    const Body = bodies.get(p.id);
+    return (
+      <dialog id={`d-${p.id}`} class="sheet" aria-labelledby={`t-${p.id}`}>
+        <button class="close" data-close type="button" aria-label="Close">
+          <Icon name="x" size={18} />
+        </button>
+
+        <div class="sheet-cover">
+          <ProjectCover title={p.data.title} cover={p.data.cover} seed={p.data.order} ratio="16 / 6" sizes="760px" />
+        </div>
+
+        <div class="sheet-body">
+          <p class="mono sheet-studio">{p.data.studio}</p>
+          <h3 id={`t-${p.id}`} class="sheet-title">
+            {p.data.title}
+          </h3>
+          <p class="sheet-role">{p.data.role}</p>
+
+          <div class="tag-row sheet-tags">
+            <span class="tag tag-key">{p.data.status}</span>
+            <span class="tag">{p.data.genre}</span>
+            {p.data.platforms.map((x) => (
+              <span class="tag">{x}</span>
+            ))}
+            {p.data.engine.map((x) => (
+              <span class="tag">{x}</span>
+            ))}
+          </div>
+
+          {(p.data.links.length > 0 || p.data.linkNote) && (
+            <div class="sheet-links">
+              {p.data.links.map((l) => (
+                <a class="btn btn-ghost" href={l.url} target="_blank" rel="noopener">
+                  <Icon name={linkIcon(l.kind)} size={15} />
+                  {l.label}
+                </a>
+              ))}
+              {p.data.linkNote && <p class="mute link-note">{p.data.linkNote}</p>}
+            </div>
+          )}
+
+          {p.data.metrics.length > 0 && (
+            <ul class="sheet-metrics">
+              {p.data.metrics.map((m) => (
+                <li>
+                  <span class="num">{m.value}</span>
+                  <span class="m-label">{m.label}</span>
+                  {m.note && <span class="m-note">{m.note}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {p.data.shots.length > 0 && (
+            <div class="shots">
+              {p.data.shots.map((src, i) => (
+                <img src={src} alt={`${p.data.title} screenshot ${i + 1}`} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
+
+          <div class="prose">
+            <Body />
+          </div>
+
+          
+        </div>
+      </dialog>
+    );
+  })
+}
+
+<style>
+  .head {
+    max-width: 62ch;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .head h2 {
+    margin-top: 0.9rem;
+  }
+
+  .head .lede {
+    margin-top: 1.1rem;
+    font-size: var(--t-base);
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  /* Four featured projects as an even 2x2 block: every cell filled, no orphan,
+     and no card claims more weight than the other three. */
+  .grid-lead {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .sub {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: var(--d-sm);
+    margin: clamp(3rem, 6vw, 4.5rem) 0 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .sub-note {
+    font-family: var(--font-body);
+    font-size: var(--t-sm);
+    color: var(--text-mute);
+    letter-spacing: 0;
+  }
+
+  /* ---- Card ---- */
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 0.7rem;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    overflow: hidden;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease),
+      background 0.2s var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--lime-line);
+    background: var(--surface-2);
+    transform: translateY(-3px);
+  }
+
+  .card:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+
+  .thumb {
+    position: relative;
+    display: block;
+  }
+
+  .status {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    background: rgba(7, 7, 13, 0.8);
+    backdrop-filter: blur(6px);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 0.7rem 0.6rem;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .lead .body {
+    padding: 1.4rem 1.1rem 0.9rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .lead .title {
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  }
+
+  .studio {
+    font-size: var(--t-xs);
+    color: var(--text-mute);
+    letter-spacing: 0.08em;
+  }
+
+  .summary {
+    font-size: var(--t-sm);
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-top: 0.35rem;
+  }
+
+  .mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+  }
+
+  .mini-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .mini-val {
+    font-size: 1.7rem;
+  }
+
+  .mini-label {
+    font-size: var(--t-xs);
+    color: var(--text-mute);
+    line-height: 1.45;
+    max-width: 24ch;
+  }
+
+  /* :global because the svg is rendered by <Icon>, a child component, so it
+     does not carry this file's scope attribute. */
+  .card :global(.arrow) {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    color: var(--lime);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .card:hover :global(.arrow),
+  .card:focus-visible :global(.arrow) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .compact :global(.arrow) {
+    top: 0.9rem;
+    right: 0.9rem;
+  }
+
+  /* ---- Dialog ---- */
+
+  .sheet {
+    width: min(760px, calc(100vw - 2rem));
+    max-height: min(88dvh, 900px);
+    /* The global reset zeroes margins, which removes the UA's `margin: auto` on
+       dialog and pins it to the top-left. Put it back. */
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet::backdrop {
+    background: rgba(7, 7, 13, 0.82);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet[open] {
+      animation: sheet-in 0.28s var(--ease);
+    }
+    @keyframes sheet-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+    }
+  }
+
+  .close {
+    position: sticky;
+    top: 0.85rem;
+    float: right;
+    margin: 0.85rem 0.85rem -3rem 0;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background: rgba(7, 7, 13, 0.8);
+    backdrop-filter: blur(6px);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+
+  .close:hover {
+    color: var(--lime);
+    border-color: var(--lime);
+  }
+
+  .sheet-cover :global(.cover) {
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    border: 0;
+  }
+
+  .sheet-body {
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .sheet-studio {
+    font-size: var(--t-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+
+  .sheet-title {
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    margin-top: 0.5rem;
+  }
+
+  .sheet-role {
+    color: var(--text-dim);
+    font-size: var(--t-sm);
+    margin-top: 0.5rem;
+  }
+
+  .sheet-tags {
+    margin-top: 1.1rem;
+  }
+
+  .sheet-metrics {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .sheet-metrics .num {
+    display: block;
+    font-size: 1.9rem;
+  }
+
+  .m-label {
+    display: block;
+    font-size: var(--t-sm);
+    margin-top: 0.45rem;
+  }
+
+  .m-note {
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--text-mute);
+    margin-top: 0.35rem;
+    line-height: 1.55;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.9rem;
+  }
+
+  .shots img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+  }
+
+  .sheet-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .link-note {
+    flex-basis: 100%;
+    font-size: var(--t-xs);
+  }
+
+  /* Markdown body inside the dialog */
+  .prose {
+    margin-top: 2rem;
+    color: var(--text-dim);
+  }
+
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-top: 2.2rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p) {
+    margin-bottom: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .prose :global(ul) {
+    list-style: none;
+    margin: 0 0 1rem;
+  }
+
+  .prose :global(li) {
+    position: relative;
+    padding-left: 1.15rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  .prose :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 7px;
+    height: 1px;
+    background: var(--lime);
+  }
+
+  .prose :global(strong) {
+    color: var(--text);
+  }
+
+  .prose :global(em) {
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .prose :global(a) {
+    color: var(--lime);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---- Responsive ---- */
+
+  @media (max-width: 1000px) {
+    .grid-compact {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .grid-lead,
+    .grid-compact {
+      grid-template-columns: 1fr;
+    }
+    .mini {
+      gap: 1rem 1.5rem;
+    }
+    .sheet {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 100dvh;
+      height: 100dvh;
+      border-radius: 0;
+      border: 0;
+    }
+    .sheet-cover :global(.cover) {
+      border-radius: 0;
+    }
+  }
+</style>
+
+<script>
+  /* Open / close. Native <dialog> handles Esc, focus trapping and inerting the
+     page behind it, so this only wires the triggers and restores scroll. */
+  const openers = document.querySelectorAll<HTMLButtonElement>('[data-open]');
+
+  for (const btn of openers) {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.open;
+      const dlg = document.getElementById(`d-${id}`) as HTMLDialogElement | null;
+      if (!dlg) return;
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  for (const dlg of document.querySelectorAll<HTMLDialogElement>('dialog.sheet')) {
+    dlg.querySelector<HTMLButtonElement>('[data-close]')?.addEventListener('click', () => dlg.close());
+
+    // Click on the backdrop (outside the panel) closes.
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      const box = dlg.getBoundingClientRect();
+      const outside =
+        e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+      if (outside) dlg.close();
+    });
+
+    dlg.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
+  }
+</script>

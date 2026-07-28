@@ -386,8 +386,8 @@ const PROJECTS = [
     company: "Clapperheads",
     shortDesc: "8 tactical boss encounters with multi-phase mechanics and narrative-driven attack patterns",
     emoji: "⬡", bgColor: "#0d1117", fgColor: "#b3ff4a",
-    // coverImage: "images/zoochosis-cover.jpg",   ← uncomment & set path to add a cover
-    // screenshots: ["images/zoo-1.jpg", "images/zoo-2.jpg", "images/zoo-3.jpg"],
+    coverImage: "images/zoochosis-cover.jpg",
+    screenshots: ["images/zoo-1.jpg", "images/zoo-2.jpg", "images/zoo-3.jpg"],
     tags: [
       { label: "UE5", cls: "tag-ue5" },
       { label: "Combat Design", cls: "tag-combat" },
@@ -410,7 +410,11 @@ const PROJECTS = [
       { key: "Status", val: "Released" },
     ],
     links: [
-      { label: "Steam", icon: "🎮", url: "https://store.steampowered.com/app/REPLACE/Zoochosis/" },
+      { label: "Web Site", icon: "🌍", url: "https://www.zoochosis-game.com" },
+      { label: "Steam", icon: "🕹", url: "https://store.steampowered.com/app/2458560/Zoochosis/" },
+      { label: "Epic Games", icon: "🕹", url: "https://store.steampowered.com/app/2458560/Zoochosis/" },
+      { label: "Play Station", icon: "🎮", url: "https://store.playstation.com/en-us/concept/10013173" },
+      { label: "XBOX", icon: "🎮", url: "https://www.xbox.com/pl-pl/games/store/zoochosis/9mspz0l3mksk" }
     ],
   },
   {
@@ -418,10 +422,12 @@ const PROJECTS = [
     company: "Vireye Studios",
     shortDesc: "Combat systems with unique abilities, AI behaviors, and multi-phase boss encounters in Unity ECS",
     emoji: "◈", bgColor: "#0a1022", fgColor: "#38bdf8",
+    coverImage: "images/oumua-cover.jpg",
     tags: [
       { label: "Unity", cls: "tag-unity" },
       { label: "Combat Design", cls: "tag-combat" },
       { label: "Systems Design", cls: "tag-design" },
+      { label: "AI Design", cls: "tag-ai" },
     ],
     about: "OuMua is an action game built in Unity with a custom ECS framework. As Combat & Systems Designer I owned the full combat system — from individual ability feel to multi-phase boss encounters — and integrated everything with the game's progression and narrative layers.",
     work: [
@@ -495,7 +501,36 @@ const PROJECTS = [
     links: [],
   },
   {
-    title: "COLORWOOD SORT & SORTICA",
+    title: "SORTICA",
+    company: "Burny Games",
+    shortDesc: "Turn-based puzzle mobile titles — mechanics, economy, progression, and live A/B testing",
+    emoji: "▦", bgColor: "#0f1a0f", fgColor: "#4ade80",
+    tags: [
+      { label: "Mobile", cls: "tag-mobile" },
+      { label: "Systems Design", cls: "tag-design" },
+      { label: "Economy", cls: "tag-mobile" },
+    ],
+    about: "Colorwood Sort and Sortica are turn-based puzzle games for mobile at Burny Games. I own the full feature development cycle — mechanics, economy, progression curves, difficulty tuning — iterating through live A/B tests and KPI dashboards to drive retention and monetization.",
+    work: [
+      "Designed and balanced turn-based puzzle mechanics for mobile, owning feature development end-to-end",
+      "Managed economy design, progression curves, and level difficulty tuning",
+      "Iterated through live A/B tests tracking retention, session length, and monetization KPIs",
+      "Collaborated with engineering, art, and analytics to ship weekly live-ops updates",
+    ],
+    result: "Ongoing live titles with a consistent weekly shipping cadence. Design decisions are validated through A/B testing at scale with a large active player base.",
+    meta: [
+      { key: "Studio", val: "Burny Games" },
+      { key: "Role", val: "Game Designer" },
+      { key: "Platform", val: "iOS / Android" },
+      { key: "Status", val: "Live" },
+    ],
+    links: [
+      { label: "App Store", icon: "🍎", url: "https://apps.apple.com/REPLACE" },
+      { label: "Google Play", icon: "🤖", url: "https://play.google.com/store/apps/REPLACE" },
+    ],
+  },
+  {
+    title: "COLORWOOD SORT",
     company: "Burny Games",
     shortDesc: "Turn-based puzzle mobile titles — mechanics, economy, progression, and live A/B testing",
     emoji: "▦", bgColor: "#0f1a0f", fgColor: "#4ade80",
