@@ -20,7 +20,6 @@ metrics:
     note: Processed via tooling - not read or hand-coded.
   - value: "1 killed, 1 selected"
     label: Go/no-go calls the pipeline produced
-linkNote: Personal tooling - not a public product.
 ---
 
 ## Why it exists

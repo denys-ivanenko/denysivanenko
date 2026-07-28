@@ -14,7 +14,6 @@ featured: false
 metrics:
   - value: "~10-20"
     label: Abilities built, alongside 3 enemy types and ~10 status effects
-linkNote: Solo prototype - never playtested, published or shown. Paused.
 ---
 
 ## The project

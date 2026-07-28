@@ -16,7 +16,6 @@ metrics:
     label: Playtest sessions run, 2-5 players each
   - value: "3-7"
     label: Team directed, with 2 designers led directly
-linkNote: Working title, prototype only - never published, no store page.
 ---
 
 ## The project

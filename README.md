@@ -52,9 +52,6 @@ src/
   styles/global.css        design tokens and the three locks
 ```
 
-`index.html` in the project root is the original reference mockup. It is not part
-of the build and nothing loads it; keep or delete it as you like.
-
 ## Editing content
 
 | What | Where |
